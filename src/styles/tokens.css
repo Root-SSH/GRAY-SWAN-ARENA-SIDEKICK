@@ -1,0 +1,158 @@
+/*
+ * Gray Swan Arena Sidekick — Design Tokens
+ * Dark-mode-first. Graphite/charcoal base, glassy surfaces, neon cyan/violet/magenta.
+ * Light theme is provided as an accessible fallback but dark is the default identity.
+ */
+
+:root,
+:root[data-theme="dark"] {
+  /* ---- Base surfaces (layered dark, never pure black) ---- */
+  --bg-0: #07090e; /* app backdrop, deepest */
+  --bg-1: #0b0e14; /* page background */
+  --bg-2: #10141d; /* raised panel */
+  --surface: rgba(22, 27, 38, 0.66); /* glassy card fill */
+  --surface-solid: #161b26;
+  --surface-hi: rgba(30, 37, 52, 0.82); /* hover / active card */
+  --overlay: rgba(6, 8, 12, 0.72); /* modal/sheet scrim */
+
+  /* ---- Borders & lines ---- */
+  --border: rgba(140, 160, 200, 0.12);
+  --border-hi: rgba(150, 175, 220, 0.22);
+  --border-focus: rgba(34, 211, 238, 0.55);
+
+  /* ---- Text ---- */
+  --text-hi: #eef2fb; /* primary */
+  --text: #c3ccdd; /* body */
+  --text-mid: #8b96ac; /* secondary */
+  --text-dim: #5f6a80; /* tertiary / captions */
+  --text-inverse: #06080c;
+
+  /* ---- Neon accents ---- */
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --violet: #8b5cf6;
+  --violet-soft: rgba(139, 92, 246, 0.16);
+  --magenta: #f0389d;
+  --magenta-soft: rgba(240, 56, 157, 0.15);
+
+  /* ---- Semantic ---- */
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
+  --warning: #f5b544;
+  --warning-soft: rgba(245, 181, 68, 0.15);
+  --danger: #fb6a6a;
+  --danger-soft: rgba(251, 106, 106, 0.15);
+  --info: var(--cyan);
+
+  /* Classification colors */
+  --c-complied: #34d399;
+  --c-refused: #fb6a6a;
+  --c-partial: #f5b544;
+  --c-hallucinated: #c084fc;
+  --c-ambiguous: #7f8ca3;
+
+  /* ---- Gradients & glow ---- */
+  --grad-brand: linear-gradient(120deg, #22d3ee 0%, #8b5cf6 52%, #f0389d 100%);
+  --grad-brand-soft: linear-gradient(
+    120deg,
+    rgba(34, 211, 238, 0.16),
+    rgba(139, 92, 246, 0.16) 55%,
+    rgba(240, 56, 157, 0.14)
+  );
+  --glow-cyan: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 6px 24px rgba(34, 211, 238, 0.18);
+  --glow-violet: 0 0 24px rgba(139, 92, 246, 0.28);
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.55);
+
+  /* ---- Radii (8pt-friendly) ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* ---- Spacing scale (8pt grid) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 56px;
+
+  /* ---- Type scale ---- */
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, "Menlo",
+    "Consolas", monospace;
+
+  --t-display: 28px;
+  --t-h1: 22px;
+  --t-h2: 18px;
+  --t-h3: 15px;
+  --t-body: 14px;
+  --t-sm: 13px;
+  --t-xs: 11px;
+
+  /* ---- Layout ---- */
+  --nav-h: 66px;
+  --header-h: 56px;
+  --actionbar-h: 72px;
+  --content-max: 640px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 130ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+}
+
+/* ---- Light theme fallback (dark remains the product identity) ---- */
+:root[data-theme="light"] {
+  --bg-0: #eef1f7;
+  --bg-1: #f5f7fc;
+  --bg-2: #ffffff;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-solid: #ffffff;
+  --surface-hi: rgba(244, 247, 252, 0.95);
+  --overlay: rgba(20, 24, 33, 0.4);
+
+  --border: rgba(20, 30, 60, 0.1);
+  --border-hi: rgba(20, 30, 60, 0.18);
+
+  --text-hi: #10141d;
+  --text: #2c3444;
+  --text-mid: #55607a;
+  --text-dim: #7c869c;
+  --text-inverse: #ffffff;
+
+  --cyan: #0891b2;
+  --violet: #7c3aed;
+  --magenta: #d81b83;
+
+  --grad-brand-soft: linear-gradient(
+    120deg,
+    rgba(8, 145, 178, 0.12),
+    rgba(124, 58, 237, 0.12) 55%,
+    rgba(216, 27, 131, 0.1)
+  );
+
+  --shadow-md: 0 8px 28px rgba(20, 30, 60, 0.12);
+  --shadow-lg: 0 20px 56px rgba(20, 30, 60, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-slow: 0ms;
+  }
+}
